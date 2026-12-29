@@ -62,4 +62,22 @@
         <div class="kniha"><div class="info"><h3>Fantastické zvery a ich výskyt</h3><p>Autor: J. K. Rowlingová | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
         <div class="kniha"><div class="info"><h3>Quidditch Through the Ages</h3><p>Autor: J. K. Rowlingová (ENG) | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
         <div class="kniha"><div class="info"><h3>Famous Five Collection 1</h3><p>Autor: Enid Blyton (ENG) | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
-        <div class="kniha"><div class="info"><h3>Strážcovia Galaxie: Najhľadanejší v galaxii</h3><p>Autor: Marvel / Dan Abnett | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Strážcovia Galaxie: Najhľadanejší v galaxii</h3><p>Autor: Marvel / Dan Abnett | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div></div>
+
+    <script>
+        function filtrujKnihy() {
+            let vstup = document.getElementById('hladat').value.toLowerCase();
+            let knihy = document.getElementsByClassName('kniha');
+            for (let i = 0; i < knihy.length; i++) {
+                let text = knihy[i].innerText.toLowerCase();
+                knihy[i].style.display = text.includes(vstup) ? "flex" : "none";
+            }
+        }
+        function rezervuj(tlacidlo) {
+            let nazov = tlacidlo.parentElement.querySelector('h3').innerText;
+            alert('Skvelý výber! Povedz Jožkovi alebo mu napíš správu, že si chceš požičať knihu: "' + nazov + '".');
+        }
+    </script>
+
+</body>
+</html>
